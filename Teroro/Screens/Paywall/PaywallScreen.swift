@@ -28,12 +28,11 @@ struct PaywallScreen: View {
             )
             .ignoresSafeArea()
 
-            if isSmallScreen {
+            ViewThatFits(in: .vertical) {
+                paywallContent
                 ScrollView(showsIndicators: false) {
                     paywallContent
                 }
-            } else {
-                paywallContent
             }
         }
         .applyLegacyNavigation()
