@@ -39,6 +39,7 @@ struct MapLocationPickerView: View {
                         .opacity(vm.isMoving ? 0.4 : 0.8)
                         .animation(.spring(response: 0.3, dampingFraction: 0.6), value: vm.isMoving)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
                 // Top Navigation Bar & Map Style Overlay
                 VStack {
