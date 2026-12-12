@@ -28,14 +28,29 @@ struct PaywallScreen: View {
             )
             .ignoresSafeArea()
 
-            ViewThatFits(in: .vertical) {
-                paywallContent
-                ScrollView(showsIndicators: false) {
-                    paywallContent
+            DuoAdaptiveLayout { isDuo, _ in
+                GeometryReader { proxy in
+                    let isUnfoldedDuoPortrait = UIDevice.current.userInterfaceIdiom == .phone
+                        && proxy.size.height > proxy.size.width
+                        && proxy.size.width > 500
+
+                    if isUnfoldedDuoPortrait {
+                        paywallContent(isDuo: isDuo, isUnfoldedDuoPortrait: true)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        ViewThatFits(in: .vertical) {
+                            paywallContent(isDuo: isDuo, isUnfoldedDuoPortrait: false)
+                            ScrollView(showsIndicators: false) {
+                                paywallContent(isDuo: isDuo, isUnfoldedDuoPortrait: false)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
             }
         }
         .applyLegacyNavigation()
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
         .task {
             await subscriptionService.bootstrap()
@@ -55,23 +70,25 @@ struct PaywallScreen: View {
         })
     }
 
-    private var paywallContent: some View {
-        VStack(spacing: 18) {
+    private func paywallContent(isDuo: Bool, isUnfoldedDuoPortrait: Bool) -> some View {
+        VStack(spacing: isDuo ? 12 : 18) {
             topBar
 
-            Spacer()
+            if !isDuo {
+                Spacer()
+            }
             
             Image(systemName: "calendar.badge.clock")
-                .font(.system(size: 54, weight: .semibold))
+                .font(.system(size: isDuo ? 38 : 54, weight: .semibold))
                 .foregroundStyle(Color.primaryColor)
-                .frame(width: 116, height: 116)
+                .frame(width: isDuo ? 84 : 116, height: isDuo ? 84 : 116)
                 .background(.ultraThinMaterial, in: Circle())
                 .overlay(Circle().strokeBorder(Color.primaryColor.opacity(0.25), lineWidth: 1))
 //                .padding(.top, isSmallScreen ? 0 : 100)
 
-            VStack(spacing: 8) {
+            VStack(spacing: isDuo ? 4 : 8) {
                 Text(languageManager.localizedString(forKey: "paywall.unlock.pro"))
-                    .font(.system(size: 32, weight: .bold))
+                    .font(.system(size: isDuo ? 28 : 32, weight: .bold))
 
                 Text(languageManager.localizedString(forKey: "paywall.subtitle"))
                     .font(.subheadline.weight(.medium))
@@ -80,13 +97,14 @@ struct PaywallScreen: View {
                     .padding(.horizontal, 18)
             }
 
-            VStack(spacing: 10) {
+            VStack(spacing: isDuo ? 8 : 10) {
                 ForEach(SubscriptionPlanPeriod.allCases) { period in
                     PlanOptionView(
                         period: period,
                         price: subscriptionService.localizedPrice(for: period.productID(isTrialEnabled: isTrialEnabled)),
                         isTrialEnabled: isTrialEnabled,
-                        isSelected: selectedPeriod == period
+                        isSelected: selectedPeriod == period,
+                        isCompact: isDuo
                     ) {
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
                             selectedPeriod = period
@@ -94,11 +112,15 @@ struct PaywallScreen: View {
                     }
                 }
             }
-            .padding(.top, 4)
+            .padding(.top, isDuo ? 0 : 4)
 
-            TrialToggleView(isTrialEnabled: $isTrialEnabled)
+            if isUnfoldedDuoPortrait {
+                Spacer(minLength: 75)
+            }
 
-            VStack(spacing: 12) {
+            TrialToggleView(isTrialEnabled: $isTrialEnabled, isCompact: isDuo)
+
+            VStack(spacing: isDuo ? 8 : 12) {
                 Button {
                     Task {
                         let didPurchase = await subscriptionService.purchase(productID: selectedProductID)
@@ -118,7 +140,7 @@ struct PaywallScreen: View {
                     }
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 54)
+                    .frame(height: isDuo ? 48 : 54)
                     .background(subscriptionService.isPurchasing ? Color.secondary.opacity(0.35) : Color.primaryColor, in: Capsule())
                 }
                 .buttonStyle(.plain)
@@ -126,11 +148,12 @@ struct PaywallScreen: View {
 
                 footerLinks
             }
-            .padding(.top, 8)
+            .padding(.top, isDuo ? 4 : 8)
         }
         .padding(.horizontal, 20)
-        .padding(.top, adaptivePaddingTopPW)
+        .padding(.top, isDuo ? 0 : adaptivePaddingTopPW)
         .padding(.bottom, 4)
+        .adaptiveContentWidth(max: 480)
     }
 
     @ViewBuilder
@@ -216,6 +239,7 @@ private struct PlanOptionView: View {
     let price: String
     let isTrialEnabled: Bool
     let isSelected: Bool
+    let isCompact: Bool
     let action: () -> Void
 
     var body: some View {
@@ -241,8 +265,9 @@ private struct PlanOptionView: View {
                     .font(.title3)
                     .foregroundStyle(isSelected ? Color.primaryColor : .secondary)
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 74)
+            .padding(.horizontal, 16)
+            .padding(.vertical, isCompact ? 10 : 16)
+            .frame(maxWidth: .infinity, minHeight: isCompact ? 62 : 74)
             .background {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(isSelected ? Color.primaryColor.opacity(0.2) : Color(.systemBackground))
@@ -259,6 +284,7 @@ private struct PlanOptionView: View {
 
 private struct TrialToggleView: View {
     @Binding var isTrialEnabled: Bool
+    let isCompact: Bool
 
     var body: some View {
         HStack {
@@ -276,7 +302,8 @@ private struct TrialToggleView: View {
                 .labelsHidden()
                 .tint(.primaryColor)
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.vertical, isCompact ? 10 : 16)
         .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 18, style: .continuous)

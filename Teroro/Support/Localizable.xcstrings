@@ -3741,7 +3741,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отримайте 3 дні безкоштовно"
+            "value" : "Перші 3 дні безкоштовно"
           }
         }
       }
@@ -3952,7 +3952,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pläne enthalten eine 3-tägige kostenlose Testphase."
+            "value" : "Pläne beinhalten 3 Tage kostenlos."
           }
         },
         "en" : {
@@ -3964,13 +3964,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тарифы включают 3 дня бесплатного пробного периода."
+            "value" : "Первые 3 дня бесплатно"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Тарифи містять 3 дні безкоштовного пробного періоду."
+            "value" : "Плани включають 3 дні безкоштовно"
           }
         }
       }

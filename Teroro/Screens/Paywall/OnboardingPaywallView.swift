@@ -93,6 +93,7 @@ struct OnboardingPaywallView: View {
                  .padding(.bottom, 30)
                    
             }
+            .adaptiveContentWidth(max: 480)
         }
         .navigationBarHidden(true)
         .ignoresSafeArea(.all, edges: .bottom)

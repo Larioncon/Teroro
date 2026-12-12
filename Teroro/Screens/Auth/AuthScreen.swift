@@ -91,6 +91,7 @@ struct AuthScreen: View {
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 28)
+                    .adaptiveContentWidth(max: 460)
                 }
                 .scrollDismissesKeyboard(.interactively)
                 .background(ViewControllerReader(viewController: $presentingViewController))

@@ -25,6 +25,7 @@ struct OnboardingFlowView: View {
                     .padding(.horizontal, 20)
                     .padding(.bottom, 64)
             }
+            .adaptiveContentWidth(max: 460)
         }
         .navigationBarHidden(true)
         .ignoresSafeArea()

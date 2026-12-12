@@ -161,6 +161,7 @@ struct PomodoroView: View {
                 .padding(.vertical, 40)
                 .glassBackground(cornerRadius: 30, withGradient: false)
                 .padding(.horizontal, 20)
+                .adaptiveContentWidth(max: 440)
                 .transition(.opacity.combined(with: .scale(scale: 0.9, anchor: .center)))
                 .zIndex(2)
             }

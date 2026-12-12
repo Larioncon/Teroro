@@ -80,8 +80,7 @@ struct SetupAuthScreen: View {
                 }
                 .padding(.horizontal, 24)
                 .padding(.vertical, 36)
-                .frame(maxWidth: 520)
-                .frame(maxWidth: .infinity)
+                .adaptiveContentWidth(max: 520)
             }
             .background(Color(.systemGroupedBackground))
         }

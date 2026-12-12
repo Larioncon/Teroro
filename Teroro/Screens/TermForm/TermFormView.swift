@@ -67,6 +67,7 @@ struct TermFormView<VM: TermFormViewModeling>: View {
                 )
             }
             .padding(16)
+            .adaptiveContentWidth(max: 560)
         }
         .toolbar(.hidden, for: .tabBar)
         .background(Color(.secondarySystemGroupedBackground).ignoresSafeArea())

@@ -1,6 +1,19 @@
 import SwiftUI
 
+struct AdaptiveContentModifier: ViewModifier {
+    var maxWidth: CGFloat
+
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: maxWidth)
+            .frame(maxWidth: .infinity)
+    }
+}
+
 extension View {
+    func adaptiveContentWidth(max maxWidth: CGFloat = 480) -> some View {
+        modifier(AdaptiveContentModifier(maxWidth: maxWidth))
+    }
     
     var screenWidth: CGFloat {
         UIScreen.main.bounds.width
@@ -30,20 +43,5 @@ extension View {
         if screenHeight < 700 { return 20 }
         if screenHeight < 740 { return 25 }
         return 0
-    }
-    
-
-
-    func logScreenSizeOnAppear() -> some View {
-        self.onAppear {
-            UIScreen.printScreenSize()
-        }
-    }
-}
-
-extension UIScreen {
-    static func printScreenSize() {
-        let bounds = UIScreen.main.bounds
-        print("📱🚨💥 [Screen Size] 🀹 Width: \(bounds.width), 🁫 Height: \(bounds.height)")
-    }
+    }  
 }

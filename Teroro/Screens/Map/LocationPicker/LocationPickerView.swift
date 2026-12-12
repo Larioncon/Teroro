@@ -81,6 +81,7 @@ struct LocationPickerView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 30)
         }
+        .adaptiveContentWidth(max: 520)
         .background(Color(.systemGroupedBackground))
         .navigationTitle(languageManager.localizedString(forKey: "map.search.title"))
         .navigationBarTitleDisplayMode(.inline)

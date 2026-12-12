@@ -64,6 +64,7 @@ struct NotificationPermissionView: View {
                     .strokeBorder(Color.secondary.opacity(0.12))
             )
             .padding(24)
+            .adaptiveContentWidth(max: 420)
             .contentShape(RoundedRectangle(cornerRadius: 20))
             .onTapGesture {
                 // Consume taps on the modal card content so they don't trigger the background gesture
