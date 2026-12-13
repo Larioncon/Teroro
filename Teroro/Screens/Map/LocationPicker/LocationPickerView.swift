@@ -76,6 +76,7 @@ struct LocationPickerView: View {
                     }
                 }
             )
+            .adaptiveContentWidth(max: 400)
             .disabled(vm.finalLocation == nil)
             .opacity(vm.finalLocation == nil ? 0.5 : 1)
             .padding(.horizontal, 20)

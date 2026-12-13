@@ -1,11 +1,14 @@
 import SwiftUI
 import RevenueCat
+import UIKit
 
 struct OnboardingPaywallView: View {
     var onboardingRouter: AppRouter? = nil
     @EnvironmentObject private var appState: AppState
     @Environment(\.openURL) private var openURL
     @StateObject private var subscriptionService = SubscriptionService.shared
+    @State private var isUnfoldedDuoPortrait = false
+    @State private var isUnfoldedDuoLandscape = false
 
     var body: some View {
         ZStack {
@@ -16,24 +19,6 @@ struct OnboardingPaywallView: View {
             CellularOrganismView()
 
             VStack(spacing: 20) {
-                // Top header with close/skip button
-                HStack {
-                    Button {
-                        dismissPaywall()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .frame(width: 36, height: 36)
-                            .background(.ultraThinMaterial, in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    
-                    Spacer()
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
-
                 Spacer()
 
                 // Content area
@@ -94,8 +79,44 @@ struct OnboardingPaywallView: View {
                    
             }
             .adaptiveContentWidth(max: 480)
+
+            // Top header with close/skip button kept full-width outside 480pt container
+            VStack {
+                HStack {
+                    Button {
+                        dismissPaywall()
+                    } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(width: 36, height: 36)
+                            .background(.ultraThinMaterial, in: Circle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Spacer()
+                }
+                .padding(.leading, isUnfoldedDuoLandscape ? 32 : 20)
+                .padding(.trailing, 20)
+                .padding(.top, isUnfoldedDuoPortrait ? 20 : (isUnfoldedDuoLandscape ? 24 : 10))
+
+                Spacer()
+            }
+            .ignoresSafeArea(edges: isUnfoldedDuoPortrait ? .top : [])
+        }
+        .background {
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear {
+                        updateDuoState(for: proxy.size)
+                    }
+                    .onChange(of: proxy.size) { newSize in
+                        updateDuoState(for: newSize)
+                    }
+            }
         }
         .navigationBarHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
         .ignoresSafeArea(.all, edges: .bottom)
         .task {
             await subscriptionService.bootstrap()
@@ -150,6 +171,12 @@ struct OnboardingPaywallView: View {
     private func open(_ string: String) {
         guard let url = URL(string: string) else { return }
         openURL(url)
+    }
+
+    private func updateDuoState(for size: CGSize) {
+        let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+        isUnfoldedDuoPortrait = isPhone && size.height > size.width && size.width > 500
+        isUnfoldedDuoLandscape = isPhone && size.width > size.height && size.height > 500
     }
 
     private func dismissPaywall() {
