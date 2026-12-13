@@ -47,6 +47,7 @@ final class TermsMapVM: NSObject, ObservableObject, CLLocationManagerDelegate {
     private var hintRevealTask: Task<Void, Never>?
     private let locationManager = CLLocationManager()
     private var currentTerms: [Term] = []
+    private var isViewVisible = false
 
     override init() {
         let savedMapRaw = UserDefaults.standard.integer(forKey: preferredMapTypeKey)
@@ -62,19 +63,24 @@ final class TermsMapVM: NSObject, ObservableObject, CLLocationManagerDelegate {
     // MARK: - Lifecycle
 
     func onAppear(terms: [Term]) {
+        isViewVisible = true
         requestUserLocation()
         setTerms(terms)
         scheduleHintRevealIfNeeded()
     }
 
     func onDisappear() {
+        isViewVisible = false
         hintRevealTask?.cancel()
         hintRevealTask = nil
         isHintRevealed = false
     }
 
     func scheduleHintRevealIfNeeded() {
-        guard currentHintStep != .completed else { return }
+        guard isViewVisible,
+              currentHintStep != .completed,
+              !isHintRevealed,
+              locationManager.authorizationStatus != .notDetermined else { return }
         hintRevealTask?.cancel()
         hintRevealTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 600_000_000)
@@ -138,6 +144,14 @@ final class TermsMapVM: NSObject, ObservableObject, CLLocationManagerDelegate {
     func requestUserLocation() {
         locationManager.requestWhenInUseAuthorization()
         locationManager.startUpdatingLocation()
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let status = manager.authorizationStatus
+        Task { @MainActor in
+            guard status != .notDetermined else { return }
+            self.scheduleHintRevealIfNeeded()
+        }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
