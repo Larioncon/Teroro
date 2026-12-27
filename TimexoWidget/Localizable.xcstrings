@@ -121,7 +121,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add term"
+            "value": "Add Timexo"
           }
         },
         "ru": {
@@ -411,7 +411,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows your next scheduled term."
+            "value": "Shows your next scheduled Timexo."
           }
         },
         "ru": {
@@ -440,7 +440,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows your next term and a map side by side."
+            "value": "Shows your next Timexo and a map side by side."
           }
         },
         "ru": {
@@ -527,7 +527,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next term"
+            "value": "Next Timexo"
           }
         },
         "ru": {

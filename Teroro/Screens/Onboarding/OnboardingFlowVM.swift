@@ -56,37 +56,8 @@ final class OnboardingFlowVM: ObservableObject {
     func onStepChanged(to step: Int) {
         guard step == 0 else { return }
         makeSeenOnb()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-//            self.requestNotificationAndTrackingPermissions()
-            self.requestTrackingPermission()
-        }
+
     }
-
-//    func requestNotificationAndTrackingPermissions() {
-//        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
-//            if let error = error {
-//                self.appState?.showErrorAlert(error.localizedDescription)
-//            }
-//            
-//            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-//                self.requestTrackingPermission()
-//            }
-//        }
-//    }
-
-    func requestTrackingPermission() {
-        Task {
-            _ = await ATTrackingManager.requestTrackingAuthorization()
-        }
-    }
-
-//    func requestAppReview() {
-//        if let scene = UIApplication.shared.connectedScenes
-//            .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
-//            SKStoreReviewController.requestReview(in: scene)
-//        }
-//        navigateToNextStep()
-//    }
 
     func makeSeenOnb() {
         UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
@@ -117,27 +88,27 @@ struct OnboardingStep: Identifiable, Hashable {
 extension OnboardingStep {
     static let defaults: [OnboardingStep] = [
         .init(
-            img: "sparkles",
+            img: "timexoIs",
             title: "onboarding.step1.title",
             subtitle: "onboarding.step1.subtitle"
         ),
         .init(
-            img: "bell.badge",
+            img: "bellTimexo",
             title: "onboarding.step2.title",
             subtitle: "onboarding.step2.subtitle"
         ),
         .init(
-            img: "star.bubble",
+            img: "widget",
             title: "onboarding.step3.title",
             subtitle: "onboarding.step3.subtitle"
         ),
         .init(
-            img: "map",
+            img: "mapPic",
             title: "onboarding.step4.title",
             subtitle: "onboarding.step4.subtitle"
         ),
         .init(
-            img: "timer",
+            img: "pomo",
             title: "onboarding.step5.title",
             subtitle: "onboarding.step5.subtitle"
         )

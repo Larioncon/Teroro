@@ -2164,7 +2164,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add Term"
+            "value" : "Add Timexo"
           }
         },
         "ru" : {
@@ -2193,7 +2193,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Current terms"
+            "value" : "Current Timexo"
           }
         },
         "ru" : {
@@ -2222,7 +2222,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No past terms"
+            "value" : "No past Timexo"
           }
         },
         "ru" : {
@@ -2251,7 +2251,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No current terms"
+            "value" : "No current Timexo"
           }
         },
         "ru" : {
@@ -2280,7 +2280,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Past Terms"
+            "value" : "Past Timexo"
           }
         },
         "ru" : {
@@ -2425,7 +2425,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upcoming terms without a place are not shown on the map."
+            "value" : "Upcoming Timexo without a place are not shown on the map."
           }
         },
         "ru" : {
@@ -2483,7 +2483,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schedule a new term to see it on the map."
+            "value" : "Schedule a new Timexo to see it on the map."
           }
         },
         "ru" : {
@@ -2512,7 +2512,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No upcoming terms"
+            "value" : "No upcoming Timexo"
           }
         },
         "ru" : {
@@ -2657,7 +2657,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Loading terms"
+            "value" : "Loading Timexo"
           }
         },
         "ru" : {
@@ -2860,7 +2860,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows only upcoming terms with a location."
+            "value" : "Shows only upcoming Timexo with a location."
           }
         },
         "ru" : {
@@ -2889,7 +2889,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms Map"
+            "value" : "Timexo Map"
           }
         },
         "ru" : {
@@ -3231,25 +3231,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge Termine mit Datum, Uhrzeit und Erinnerungen hinzu."
+            "value" : "Ein Timexo ist jeder Termin, Anlass oder Moment, den du im Blick behalten willst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add terms with date, time, and reminders."
+            "value" : "A Timexo is any appointment, occasion, or moment worth keeping in mind."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавляйте термины с датой, временем и напоминаниями."
+            "value" : "Timexo — это любая встреча, событие или момент, который стоит держать в голове."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додавайте терміни з датою, часом та нагадуваннями."
+            "value" : "Timexo — це будь-яка зустріч, подія чи момент, який варто тримати в голові."
           }
         }
       }
@@ -3260,25 +3260,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Termine im Griff"
+            "value" : "Willkommen bei Timexo"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms Under Control"
+            "value" : "Welcome to Timexo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Термины под контролем"
+            "value" : "Welcome to Timexo"
           }
         },
         "uk" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Терміни під контролем"
+            "state" : "needs_review",
+            "value" : "Вітаємо в Timexo"
           }
         }
       }
@@ -3347,25 +3347,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn es Ihnen gefällt — hinterlassen Sie eine kurze Bewertung."
+            "value" : "Ihr nächster Termin mit Zeit und Karte direkt auf Ihrem Screen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you like it — leave a quick review."
+            "value" : "Your next Timexo, time, and map live right on your Home Screen — no need to open the app."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если понравилось — оставьте короткий отзыв."
+            "value" : "Виджет покажет ближайший термин, время и карту прямо на экране — даже не открывая приложение."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Якщо подобається — залиште короткий відгук."
+            "value" : "Віджет покаже найближчий термін, час і мапу прямо на екрані — навіть не відкриваючи застосунок."
           }
         }
       }
@@ -3376,25 +3376,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sie werden sich schnell eingewöhnen"
+            "value" : "Holen Sie sich Ihr Widget"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You'll Get Used to It Quickly"
+            "value" : "Pin Your Next Timexo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Быстро освоитесь"
+            "value" : "Закрепите важное на экране"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Швидко звикнете"
+            "value" : "Закріпіть важливе на екрані"
           }
         }
       }
@@ -3405,25 +3405,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeige Termine auf der Karte an (Standorte werden später eingerichtet)."
+            "value" : "Alle Ihre Orte sofort sichtbar – so kommen Sie entspannt ans Ziel."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "View terms on the map (locations to be set up later)."
+            "value" : "Spot every Timexo location in seconds and always arrive right on time."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Просматривайте термины на карте (локации настроим позже)."
+            "value" : "Находите нужные локации за секунду и приезжайте на встречи вовремя и без спешки."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Переглядайте терміни на мапі (локації налаштуємо пізніше)."
+            "value" : "Знаходьте потрібні локації за секунду та приїжджайте на зустрічі вчасно й без поспіху."
           }
         }
       }
@@ -3434,25 +3434,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf der Karte — praktisch"
+            "value" : "Sehen. Starten. Ankommen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the Map — Convenient"
+            "value" : "Tap. See. Be There."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На карте — удобно"
+            "value" : "Нажать. Увидеть. Успеть."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На мапі — зручно"
+            "value" : "Натиснути. Побачити. Встигнути."
           }
         }
       }
@@ -3758,7 +3758,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Manage Terms & Stay Focused"
+            "value" : "Manage Timexo & Stay Focused"
           }
         },
         "ru" : {
@@ -3843,7 +3843,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlock Timexo Premium to keep terms, reminders, and focus tools fully available."
+            "value" : "Unlock Timexo Premium to keep Timexo, reminders, and focus tools fully available."
           }
         },
         "ru" : {
@@ -3929,7 +3929,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep terms, reminders and focus tools fully available."
+            "value" : "Keep Timexo, reminders and focus tools fully available."
           }
         },
         "ru" : {
@@ -4508,7 +4508,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleting your account will permanently and irreversibly destroy all your data, including saved terms, profile, and settings."
+            "value" : "Deleting your account will permanently and irreversibly destroy all your data, including saved Timexo, profile, and settings."
           }
         },
         "ru" : {
@@ -5580,7 +5580,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleting your account will permanently destroy all your data, including saved terms, profile, and settings."
+            "value" : "Deleting your account will permanently destroy all your data, including saved Timexo, profile, and settings."
           }
         },
         "ru" : {
@@ -7455,25 +7455,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timer"
+            "value" : "Pomo"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timer"
+            "value" : "Pomo"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Таймер"
+            "value" : "Pomo"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Таймер"
+            "value" : "Pomo"
           }
         }
       }
@@ -7693,7 +7693,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New Term"
+            "value" : "New Timexo"
           }
         },
         "ru" : {
@@ -7722,7 +7722,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notify about term"
+            "value" : "Notify about Timexo"
           }
         },
         "ru" : {
@@ -7896,7 +7896,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms"
+            "value" : "Timexo"
           }
         },
         "ru" : {

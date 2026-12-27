@@ -19,7 +19,6 @@ struct OnboardingFlowView: View {
                     frontIconName: frontIconName,
                     backIconName: backIconName
                 )
-                .padding(.horizontal, 24)
 
                 bottomBar
                     .padding(.horizontal, 20)
@@ -83,44 +82,111 @@ private struct OnboardingPageView: View {
     let frontIconName: String
     let backIconName: String
 
+    private var isHeroImageStep: Bool {
+        let trimmed = step.img.trimmingCharacters(in: .whitespacesAndNewlines)
+        return !trimmed.isEmpty && UIImage(named: trimmed) != nil
+    }
+
+    private var isPomoStep: Bool {
+        step.img.trimmingCharacters(in: .whitespacesAndNewlines) == "pomo"
+    }
+
     var body: some View {
-        VStack(spacing: 22) {
-            Spacer(minLength: 0)
+        Group {
+            if isHeroImageStep {
+                GeometryReader { geo in
+                    let maxHeightForButtons = max(0, (geo.size.height - 158) / 0.766)
+                    let heroHeight = min(geo.size.width * 1.32 * (4.0 / 3.0), maxHeightForButtons)
+                    let topOffset = max(0, geo.size.height - heroHeight * 0.766 - 178)
 
-            ZStack {
-                Circle()
-                    .fill(Color.blue.opacity(0.08))
-                    .frame(width: 220, height: 220)
-                Circle()
-                    .fill(Color.blue.opacity(0.12))
-                    .frame(width: 150, height: 150)
+                    ZStack(alignment: .bottom) {
+                        OnboardingHeroImage(name: step.img, height: heroHeight)
+                            .padding(.top, topOffset)
+                            .offset(y: isPomoStep ? -(heroHeight * 0.07) : 0)
+                            .animation(nil, value: isPomoStep)
+                            .id(step.img)
+                            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+                            .clipped()
 
-                OnboardingFlippingIcon(
-                    rotation: iconRotation,
-                    frontName: frontIconName,
-                    backName: backIconName
-                )
+                        textBlock
+                            .padding(.bottom, 28)
+                    }
+                }
+            } else {
+                VStack(spacing: 22) {
+                    Spacer(minLength: 0)
+
+                    ZStack {
+                        Circle()
+                            .fill(Color.blue.opacity(0.08))
+                            .frame(width: 220, height: 220)
+                        Circle()
+                            .fill(Color.blue.opacity(0.12))
+                            .frame(width: 150, height: 150)
+
+                        OnboardingFlippingIcon(
+                            rotation: iconRotation,
+                            frontName: frontIconName,
+                            backName: backIconName
+                        )
+                    }
+                    .padding(.top, 18)
+
+                    textBlock
+
+                    Spacer(minLength: 0)
+                }
             }
-            .padding(.top, 18)
-
-            VStack(spacing: 10) {
-                SlidingSwapText(
-                    text: step.title,
-                    font: .system(size: 28, weight: .bold),
-                    color: .primary,
-                    lineSpacing: 0
-                )
-
-                SlidingSwapText(
-                    text: step.subtitle,
-                    font: .system(size: 16, weight: .medium),
-                    color: .secondary,
-                    lineSpacing: 2
-                )
-            }
-
-            Spacer(minLength: 0)
         }
+    }
+
+    private var textBlock: some View {
+        VStack(spacing: 10) {
+            SlidingSwapText(
+                text: step.title,
+                font: .system(size: 28, weight: .bold),
+                color: .primary,
+                lineSpacing: 0,
+                lineLimit: 1,
+                minimumScaleFactor: 0.8
+            )
+
+            SlidingSwapText(
+                text: step.subtitle,
+                font: .system(size: 16, weight: .medium),
+                color: .secondary,
+                lineSpacing: 2,
+                lineLimit: 3,
+                minimumScaleFactor: 0.9
+            )
+        }
+        .padding(.horizontal, 24)
+    }
+}
+
+private struct OnboardingHeroImage: View {
+    let name: String
+    let height: CGFloat
+
+    var body: some View {
+        Image(name.trimmingCharacters(in: .whitespacesAndNewlines))
+            .resizable()
+            .scaledToFit()
+            .frame(height: height)
+            .mask(
+                LinearGradient(
+                    stops: [
+                        .init(color: .clear, location: 0.0),
+                        .init(color: .black, location: 0.08),
+                        .init(color: .black, location: 0.76),
+                        .init(color: .black.opacity(0.40), location: 0.82),
+                        .init(color: .black.opacity(0.06), location: 0.87),
+                        .init(color: .clear, location: 0.90)
+                    ],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
     }
 }
 
@@ -177,19 +243,23 @@ private struct SlidingSwapText: View {
     let font: Font
     let color: Color
     let lineSpacing: CGFloat
+    let lineLimit: Int
+    var minimumScaleFactor: CGFloat = 1
 
     @State private var current: String = ""
     @State private var previous: String? = nil
     @State private var showNew: Bool = true
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .top) {
             if let prev = previous {
                 Text(LocalizedStringKey(prev))
                     .font(font)
                     .foregroundStyle(color)
                     .multilineTextAlignment(.center)
                     .lineSpacing(lineSpacing)
+                    .lineLimit(lineLimit, reservesSpace: true)
+                    .minimumScaleFactor(minimumScaleFactor)
                     .offset(x: showNew ? -36 : 0)
                     .opacity(showNew ? 0 : 1)
             }
@@ -199,6 +269,8 @@ private struct SlidingSwapText: View {
                 .foregroundStyle(color)
                 .multilineTextAlignment(.center)
                 .lineSpacing(lineSpacing)
+                .lineLimit(lineLimit, reservesSpace: true)
+                .minimumScaleFactor(minimumScaleFactor)
                 .offset(x: showNew ? 0 : 36)
                 .opacity(showNew ? 1 : 0)
         }
