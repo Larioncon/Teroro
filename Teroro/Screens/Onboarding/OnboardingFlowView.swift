@@ -95,21 +95,35 @@ private struct OnboardingPageView: View {
         Group {
             if isHeroImageStep {
                 GeometryReader { geo in
-                    let maxHeightForButtons = max(0, (geo.size.height - 158) / 0.766)
-                    let heroHeight = min(geo.size.width * 1.32 * (4.0 / 3.0), maxHeightForButtons)
-                    let topOffset = max(0, geo.size.height - heroHeight * 0.766 - 178)
+                    if shouldCenterVertically {
+                        let heroHeight = min(geo.size.width * 1.32 * (4.0 / 3.0), max(0, geo.size.height - 158))
 
-                    ZStack(alignment: .bottom) {
-                        OnboardingHeroImage(name: step.img, height: heroHeight)
-                            .padding(.top, topOffset)
-                            .offset(y: isPomoStep ? -(heroHeight * 0.07) : 0)
-                            .animation(nil, value: isPomoStep)
-                            .id(step.img)
-                            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
-                            .clipped()
+                        VStack(spacing: 0) {
+                            OnboardingHeroImage(name: step.img, height: heroHeight)
+                                .id(step.img)
+                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                                .clipped()
 
-                        textBlock
-                            .padding(.bottom, 28)
+                            textBlock
+                                .padding(.bottom, 28)
+                        }
+                    } else {
+                        let maxHeightForButtons = max(0, (geo.size.height - 158) / 0.766)
+                        let heroHeight = min(geo.size.width * 1.32 * (4.0 / 3.0), maxHeightForButtons)
+                        let topOffset = max(0, geo.size.height - heroHeight * 0.766 - 178)
+
+                        ZStack(alignment: .bottom) {
+                            OnboardingHeroImage(name: step.img, height: heroHeight)
+                                .padding(.top, topOffset)
+                                .offset(y: isPomoStep ? -(heroHeight * 0.07) : 0)
+                                .animation(nil, value: isPomoStep)
+                                .id(step.img)
+                                .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+                                .clipped()
+
+                            textBlock
+                                .padding(.bottom, 28)
+                        }
                     }
                 }
             } else {

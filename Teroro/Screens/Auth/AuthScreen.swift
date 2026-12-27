@@ -16,84 +16,15 @@ struct AuthScreen: View {
     var body: some View {
         ZStack {
             NavigationStack {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
-                        header
-
-                        VStack(spacing: 12) {
-                            AuthTextField(
-                                title: "form.email.placeholder",
-                                text: $viewModel.email,
-                                keyboardType: .emailAddress,
-                                contentType: .emailAddress,
-                                submitLabel: .next,
-                                onSubmit: { focusedField = .password }
-                            )
-                            .focused($focusedField, equals: .email)
-
-                            AuthTextField(
-                                title: "security.password.placeholder",
-                                text: $viewModel.password,
-                                isSecure: true,
-                                contentType: .password,
-                                submitLabel: viewModel.mode == .signUp ? .next : .go,
-                                onSubmit: {
-                                    focusedField = viewModel.mode == .signUp ? .confirm : nil
-                                    if viewModel.mode == .signIn { viewModel.submit() }
-                                }
-                            )
-                            .focused($focusedField, equals: .password)
-
-                            if viewModel.mode == .signUp {
-                                AuthTextField(
-                                    title: "auth.password.confirm.label",
-                                    text: $viewModel.confirmPassword,
-                                    isSecure: true,
-                                    contentType: .newPassword,
-                                    submitLabel: .go,
-                                    onSubmit: {
-                                        focusedField = nil
-                                        viewModel.submit()
-                                    }
-                                )
-                                .focused($focusedField, equals: .confirm)
-                                .transition(.opacity.combined(with: .move(edge: .trailing)))
-                            }
+                Group {
+                    if shouldCenterVertically {
+                        GeometryReader { proxy in
+                            authScrollView(minHeight: proxy.size.height)
                         }
-                        .animation(.easeInOut(duration: 0.25), value: viewModel.mode)
-                        if viewModel.mode == .signIn {
-                            Button("auth.password.reset.action") {
-                                viewModel.resetPassword()
-                            }
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.blue)
-                            .padding(.top, 2)
-                        }
-
-                        PrimaryButton(
-                            title: Text(viewModel.primaryButtonTitle),
-                            style: .primaryWhiteText,
-                            frameHeight: 54
-                        ) {
-                            focusedField = nil
-                            viewModel.submit()
-                        }
-                        .disabled(viewModel.isLoading)
-                        .opacity(viewModel.isLoading ? 0.7 : 1)
-
-                        socialSection
-                            .padding(.top, 6)
-
-                        toggleModeFooter
-                            .padding(.top, 10)
-
-                        Spacer(minLength: 0)
+                    } else {
+                        authScrollView(minHeight: nil)
                     }
-                    .padding(.horizontal, 20)
-                    .padding(.top, 28)
-                    .adaptiveContentWidth(max: 460)
                 }
-                .scrollDismissesKeyboard(.interactively)
                 .background(ViewControllerReader(viewController: $presentingViewController))
                 .toolbar {
                     ToolbarItemGroup(placement: .keyboard) {
@@ -121,6 +52,92 @@ struct AuthScreen: View {
             viewModel.toast = nil
         }
         .toasts($toasts)
+    }
+
+    private func authScrollView(minHeight: CGFloat?) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                header
+
+                VStack(spacing: 12) {
+                    AuthTextField(
+                        title: "form.email.placeholder",
+                        text: $viewModel.email,
+                        keyboardType: .emailAddress,
+                        contentType: .emailAddress,
+                        submitLabel: .next,
+                        onSubmit: { focusedField = .password }
+                    )
+                    .focused($focusedField, equals: .email)
+
+                    AuthTextField(
+                        title: "security.password.placeholder",
+                        text: $viewModel.password,
+                        isSecure: true,
+                        contentType: .password,
+                        submitLabel: viewModel.mode == .signUp ? .next : .go,
+                        onSubmit: {
+                            focusedField = viewModel.mode == .signUp ? .confirm : nil
+                            if viewModel.mode == .signIn { viewModel.submit() }
+                        }
+                    )
+                    .focused($focusedField, equals: .password)
+
+                    if viewModel.mode == .signUp {
+                        AuthTextField(
+                            title: "auth.password.confirm.label",
+                            text: $viewModel.confirmPassword,
+                            isSecure: true,
+                            contentType: .newPassword,
+                            submitLabel: .go,
+                            onSubmit: {
+                                focusedField = nil
+                                viewModel.submit()
+                            }
+                        )
+                        .focused($focusedField, equals: .confirm)
+                        .transition(.opacity.combined(with: .move(edge: .trailing)))
+                    }
+                }
+                .animation(.easeInOut(duration: 0.25), value: viewModel.mode)
+
+                if viewModel.mode == .signIn {
+                    Button("auth.password.reset.action") {
+                        viewModel.resetPassword()
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.blue)
+                    .padding(.top, 2)
+                }
+
+                PrimaryButton(
+                    title: Text(viewModel.primaryButtonTitle),
+                    style: .primaryWhiteText,
+                    frameHeight: 54
+                ) {
+                    focusedField = nil
+                    viewModel.submit()
+                }
+                .disabled(viewModel.isLoading)
+                .opacity(viewModel.isLoading ? 0.7 : 1)
+
+                socialSection
+                    .padding(.top, 6)
+
+                toggleModeFooter
+                    .padding(.top, 10)
+
+                if !shouldCenterVertically {
+                    Spacer(minLength: 0)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, shouldCenterVertically ? 24 : 28)
+            .padding(.bottom, shouldCenterVertically ? 24 : 0)
+            .adaptiveContentWidth(max: 460)
+            .frame(minHeight: minHeight, alignment: .center)
+        }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     private var header: some View {

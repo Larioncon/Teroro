@@ -48,7 +48,14 @@ struct PomodoroView: View {
                         }
                     }
                 }
-                .padding(.top, 40)
+                .padding(.top, shouldCenterVertically ? 0 : 40)
+                .zIndex(shouldCenterVertically ? 3 : 0)
+                .overlay(alignment: .top) {
+                    if shouldCenterVertically && viewModel.showHint && isHintRevealed {
+                        hintBubble
+                            .padding(.top, 68)
+                    }
+                }
 
                 // Central Timer Widget
                 ZStack {
@@ -119,10 +126,9 @@ struct PomodoroView: View {
                     }
                 }
                 .padding(.top, adaptivePaddingTop)
-
-                
-                Spacer()
             }
+            .frame(maxHeight: .infinity, alignment: shouldCenterVertically ? .center : .top)
+            .ignoresSafeArea(.container, edges: shouldCenterVertically ? .vertical : [])
 
             // Time Picker Overlay
             if isShowingPicker {
@@ -167,26 +173,9 @@ struct PomodoroView: View {
             }
            
             // Hint Bubble — floats above everything
-            if viewModel.showHint && isHintRevealed {
+            if !shouldCenterVertically && viewModel.showHint && isHintRevealed {
                 VStack {
-                    SpeechBubbleView(
-                        languageManager.localizedString(forKey: "timer.hint.change.duration"),
-                        icon: "lightbulb.fill",
-                        direction: .top,
-                        backgroundColor: .cyan,
-                        foregroundColor: .primary,
-                        font: .system(size: 13, weight: .regular),
-                        shadowColor: .black.opacity(0.12),
-                        shadowRadius: 10,
-                        shadowY: 5,
-                        closeButtonPosition: .topTrailing,
-                        onClose: {
-                            viewModel.dismissHint()
-                        }
-                    )
-                    .frame(maxWidth: 240)
-                    .fixedSize()
-                    .transition(.opacity.combined(with: .scale(scale: 0.92, anchor: .top)))
+                    hintBubble
                     Spacer()
                 }
                 .padding(.top, 108)
@@ -215,6 +204,27 @@ struct PomodoroView: View {
         .onDisappear {
             isHintRevealed = false
         }
+    }
+
+    private var hintBubble: some View {
+        SpeechBubbleView(
+            languageManager.localizedString(forKey: "timer.hint.change.duration"),
+            icon: "lightbulb.fill",
+            direction: .top,
+            backgroundColor: .cyan,
+            foregroundColor: .primary,
+            font: .system(size: 13, weight: .regular),
+            shadowColor: .black.opacity(0.12),
+            shadowRadius: 10,
+            shadowY: 5,
+            closeButtonPosition: .topTrailing,
+            onClose: {
+                viewModel.dismissHint()
+            }
+        )
+        .frame(maxWidth: 240)
+        .fixedSize()
+        .transition(.opacity.combined(with: .scale(scale: 0.92, anchor: .top)))
     }
 
     private var timerText: some View {

@@ -14,6 +14,10 @@ extension View {
     func adaptiveContentWidth(max maxWidth: CGFloat = 480) -> some View {
         modifier(AdaptiveContentModifier(maxWidth: maxWidth))
     }
+
+    var shouldCenterVertically: Bool {
+        UIDevice.current.userInterfaceIdiom == .pad || UIDevice.current.userInterfaceIdiom == .mac
+    }
     
     var screenWidth: CGFloat {
         UIScreen.main.bounds.width

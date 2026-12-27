@@ -74,45 +74,48 @@ struct PaywallScreen: View {
         VStack(spacing: isDuo ? 12 : 18) {
             topBar
 
-            if !isDuo {
+            if !isDuo && !shouldCenterVertically {
                 Spacer()
             }
-            
-            Image(systemName: "calendar.badge.clock")
-                .font(.system(size: isDuo ? 38 : 54, weight: .semibold))
-                .foregroundStyle(Color.primaryColor)
-                .frame(width: isDuo ? 84 : 116, height: isDuo ? 84 : 116)
-                .background(.ultraThinMaterial, in: Circle())
-                .overlay(Circle().strokeBorder(Color.primaryColor.opacity(0.25), lineWidth: 1))
-//                .padding(.top, isSmallScreen ? 0 : 100)
 
-            VStack(spacing: isDuo ? 4 : 8) {
-                Text(languageManager.localizedString(forKey: "paywall.unlock.pro"))
-                    .font(.system(size: isDuo ? 28 : 32, weight: .bold))
+            VStack(spacing: isDuo ? 12 : 18) {
+                Image(systemName: "calendar.badge.clock")
+                    .font(.system(size: isDuo ? 38 : 54, weight: .semibold))
+                    .foregroundStyle(Color.primaryColor)
+                    .frame(width: isDuo ? 84 : 116, height: isDuo ? 84 : 116)
+                    .background(.ultraThinMaterial, in: Circle())
+                    .overlay(Circle().strokeBorder(Color.primaryColor.opacity(0.25), lineWidth: 1))
+//                    .padding(.top, isSmallScreen ? 0 : 100)
 
-                Text(languageManager.localizedString(forKey: "paywall.subtitle"))
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 18)
-            }
+                VStack(spacing: isDuo ? 4 : 8) {
+                    Text(languageManager.localizedString(forKey: "paywall.unlock.pro"))
+                        .font(.system(size: isDuo ? 28 : 32, weight: .bold))
 
-            VStack(spacing: isDuo ? 8 : 10) {
-                ForEach(SubscriptionPlanPeriod.allCases) { period in
-                    PlanOptionView(
-                        period: period,
-                        price: subscriptionService.localizedPrice(for: period.productID(isTrialEnabled: isTrialEnabled)),
-                        isTrialEnabled: isTrialEnabled,
-                        isSelected: selectedPeriod == period,
-                        isCompact: isDuo
-                    ) {
-                        withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
-                            selectedPeriod = period
+                    Text(languageManager.localizedString(forKey: "paywall.subtitle"))
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 18)
+                }
+
+                VStack(spacing: isDuo ? 8 : 10) {
+                    ForEach(SubscriptionPlanPeriod.allCases) { period in
+                        PlanOptionView(
+                            period: period,
+                            price: subscriptionService.localizedPrice(for: period.productID(isTrialEnabled: isTrialEnabled)),
+                            isTrialEnabled: isTrialEnabled,
+                            isSelected: selectedPeriod == period,
+                            isCompact: isDuo
+                        ) {
+                            withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
+                                selectedPeriod = period
+                            }
                         }
                     }
                 }
+                .padding(.top, isDuo ? 0 : 4)
             }
-            .padding(.top, isDuo ? 0 : 4)
+            .frame(maxHeight: shouldCenterVertically ? .infinity : nil, alignment: .center)
 
             if isUnfoldedDuoPortrait {
                 Spacer(minLength: 75)
